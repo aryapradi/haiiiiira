@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>17 Tahun Araa</title>
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- Handwritten Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+  
+</head>
+
+<body>
+
+<audio id="bg-music" loop>
+  <source src="/assets/lagu 1.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">Play</button>
+
+<section class="hero fade">
+  <h1>Selamat Ulang Tahun ke-17, Araa</h1>
+  <p>Hari ini kamu bertambah usia, dan aku bersyukur masih bisa ada di sisimu.</p>
+  <div class="anniv-counter" id="anniv-counter"></div>
+</section>
+
+<section class="gallery fade">
+  <h2>Kenangan Kita</h2>
+  <div class="cards">
+    <!-- <div class="card"><img src="/assets/ara.jpeg"><p>Senyum favoritku</p></div>
+    <div class="card"><img src="/assets/araa.jpeg"><p>Kamu selalu cukup</p></div> -->
+    <div class="card"><img src="/assets/araaa.jpeg"><p>Momen kecil berarti</p></div>
+    <div class="card"><img src="/assets/araaa.jpeg"><p>Momen kecil berarti</p></div>
+    <div class="card"><img src="/assets/araaa.jpeg"><p>Momen kecil berarti</p></div>
+  </div>
+</section>
+
+<section class="timeline-section fade">
+  <h2>Perjalanan Araa</h2>
+  <div class="timeline">
+    <div class="timeline-item fade">
+      <span class="year">Kecil</span>
+      <img src="/assets/lucuu.jpeg">
+      <p>Kamu sudah manis sejak awal.</p>
+    </div>
+    <div class="timeline-item fade">
+      <span class="year">Remaja</span>
+      <img src="/assets/remaja.jpg">
+      <p>Kamu tumbuh jadi versi kuatmu.</p>
+    </div>
+    <div class="timeline-item fade">
+      <span class="year">17 Tahun</span>
+      <img src="/assets/araaa.jpeg">
+      <p>Dan hari ini, kamu luar biasa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="letter-section fade">
+  <h2>Pesan Rahasia</h2>
+
+  <p style="margin-bottom:20px;color:#666">
+    Masukkan tanggal lahirmu untuk membuka
+  </p>
+
+  <input
+    type="date"
+    id="birthInput"
+    style="
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid #ddd;
+      font-size:1rem;
+    "
+  >
+
+  <button
+    onclick="unlockMessage()"
+    style="
+      margin-left:10px;
+      padding:10px 18px;
+      border:none;
+      border-radius:14px;
+      background:#ff4d6d;
+      color:white;
+      cursor:pointer;
+    "
+  >
+    Buka
+  </button>
+
+  <p id="wrongMsg"
+     style="margin-top:15px;color:#ff4d6d;display:none">
+    Tanggalnya salah, coba ingat lagi ya.
+  </p>
+
+  <div
+  id="secretMessage"
+  class="message-card fancy-letter fade"
+  style="display:none;margin-top:40px"
+>
+  <div class="letter-header">
+    <span>💌</span>
+    <h3>Untuk Araa</h3>
+  </div>
+
+  <p>
+    Selamat ulang tahun ke-17, Araa.<br><br>
+
+    Terima kasih sudah bertahan sejauh ini,
+    sudah tumbuh dengan caramu sendiri,
+    dan tetap jadi kamu yang hangat.<br><br>
+
+    Mungkin tidak semua hari mudah,
+    tapi kamu selalu berhasil melewatinya.
+    Dan itu saja sudah lebih dari cukup.<br><br>
+
+    Aku bangga sama kamu.
+    Hari ini, besok, dan seterusnya.<br><br>
+
+    <span class="signature">
+  — dengan tulus,<br>
+  <span class="sign-name">Arya</span>
+</span>
+
+  </p>
+</div>
+
+</section>
+
+
+<section class="map-section fade">
+  <h2>Jarak Kita</h2>
+
+  <div class="map-cards">
+    <div class="map-card">
+      <h3>Rumah Arya</h3>
+      <iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31652.3632341256!2d106.84454376649189!3d-6.379793499999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e420fa2c93f4fbd%3A0x0!2zNsKwMjInNDUuNSJTIDEwNsKwNTEnNDQuOCJF!5e0!3m2!1sid!2sid!4v1700000000000"
+  allowfullscreen
+  loading="lazy">
+</iframe>
+
+    </div>
+
+    <div class="map-card">
+      <h3>Rumah Araa</h3>
+      <iframe
+  src="https://www.google.com/maps?q=-6.3760328,106.8533315&z=16&output=embed"
+  style="border:0; width:100%; height:300px;"
+  allowfullscreen=""
+  loading="lazy">
+</iframe>
+
+
+    </div>
+  </div>
+</section>
+
+
+
+<div class="footer fade">
+  Dibuat dengan tulus, hanya untuk Araa
+</div>
+
+<script>
+  /* scroll */
+  const obs=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')));
+  document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+
+  /* music */
+  const music=document.getElementById('bg-music');
+  let play=false;
+  function toggleMusic(){play?music.pause():music.play();play=!play}
+
+  /* anniversary counter */
+  const start=new Date("2026-01-06"); // ganti tanggal jadian
+  const today=new Date();
+  const days=Math.floor((today-start)/(1000*60*60*24));
+  document.getElementById("anniv-counter").innerHTML=
+    `Sudah <b>${days}</b> hari kita bersama`;
+
+  /* hearts */
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="♥";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },400);
+
+
+  function unlockMessage(){
+  const input=document.getElementById("birthInput").value;
+
+  const correctDate="2009-02-11"; 
+  // GANTI dengan tanggal lahir Araa (format: YYYY-MM-DD)
+
+  if(input===correctDate){
+    const msg=document.getElementById("secretMessage");
+    msg.style.display="block";
+    setTimeout(()=>msg.classList.add("show"),50);
+
+    document.getElementById("wrongMsg").style.display="none";
+
+    if(navigator.vibrate) navigator.vibrate(60);
+  }else{
+    document.getElementById("wrongMsg").style.display="block";
+  }
+}
+
+</script>
+
+</body>
+</html>
